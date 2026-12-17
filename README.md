@@ -1,6 +1,10 @@
-# NXP i.MX RT1064 Vision-Based Smart Car and Path Planning System
+<img src="docs/visual/banner.svg" width="100%" alt="RT1064 smart car and path planning" />
 
-## Overview
+<p align="center"><a href="docs/system_architecture.md">Architecture</a> &nbsp;·&nbsp; <a href="results/test_records.md">Test records</a> &nbsp;·&nbsp; <a href="#hardware-demonstration">Vehicle photos</a> &nbsp;·&nbsp; <a href="#pcb-and-circuit-design">PCB</a> &nbsp;·&nbsp; <a href="https://github.com/ihffu3">Yuchang Zhu</a></p>
+
+<h1 align="center">RT1064 smart car and path planning</h1>
+
+<p align="center"><strong>9 maps × 5 runs</strong> · Host-side tests · UART vision input and PID motor control</p>
 
 An embedded robotics project based on the NXP i.MX RT1064. The team integrated vision communication, UART coordinate parsing, task-state control, path planning, and closed-loop motor control on a smart-car platform.
 
@@ -51,6 +55,8 @@ Module notes: [UART coordinate parser](modules/uart_coordinate_parser.md) · [Pa
 
 ## Testing
 
+**212 → 203 grid steps** across the three Stage 2 maps in the host-side tests.
+
 The planning workflow was evaluated on nine custom `12 × 16` maps, with five independent runs per map. All recorded runs completed.
 
 | Task stage | Maximum recorded planning time |
@@ -59,7 +65,7 @@ The planning workflow was evaluated on nine custom `12 × 16` maps, with five in
 | Stage 2 | 13 ms |
 | Stage 3 | 22 ms |
 
-The Stage 2 test set recorded a total route-length reduction from 212 to 203 grid steps across three maps, approximately 4.2%.
+The updated workflow used nine fewer grid steps in total, a reduction of approximately 4.2%.
 
 **These are host-side offline tests, not competition field scores or RT1064 on-board timing.** See [Test Records](results/test_records.md) for scope and limitations.
 
